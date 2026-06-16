@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ответы на экзамен</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #121212; color: #e0e0e0; margin: 0; padding: 15px; }
+  #search { width: 100%; padding: 15px; font-size: 18px; border: none; border-radius: 8px; background: #2c2c2c; color: #fff; margin-bottom: 15px; box-sizing: border-box; outline: none; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+  #grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .btn { flex: 1 1 calc(16.666% - 8px); min-width: 45px; padding: 12px 5px; font-size: 18px; font-weight: bold; background: #333; color: #fff; border: none; border-radius: 8px; cursor: pointer; transition: background 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+  .btn.hidden { display: none; }
+  .btn:hover, .btn.active { background: #007bff; color: #fff; }
+  #content { background: #1e1e1e; padding: 20px; border-radius: 10px; font-size: 16px; line-height: 1.6; white-space: pre-wrap; overflow-x: auto; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+  .q { font-weight: bold; color: #58a6ff; display: block; margin-top: 20px; margin-bottom: 8px; font-size: 18px; }
+  .q:first-child { margin-top: 0; }
+</style>
+</head>
+<body>
+
+<input type="text" id="search" placeholder="Поиск по вопросам...">
+<div id="grid"></div>
+<div id="content">Введите вопрос в поиск или выберите номер билета.</div>
+
+<textarea id="db" style="display:none">
+БИЛЕТ № 1
+1. Дайте определение компоненту в Vue и объясните его назначение.
+Компонент — переиспользуемый самостоятельный блок UI (шаблон + логика + стили).
+Назначение: разбивать интерфейс на независимые части для повторного использования и удобства поддержки.
+2. Расскажите о структуре однофайлового компонента: template, script и style.
+<template> — HTML-разметка компонента. <script> — JS-логика (data, methods, props и т.д.).
+<style> — CSS-стили (можно с атрибутом scoped, чтобы стили не выходили за пределы компонента).
+3. Практика: Создайте два компонента HeaderBlock и FooterBlock и подключите их в App.vue.
+// HeaderBlock.vue
+<template><header>Шапка</header></template>
+// FooterBlock.vue
+<template><footer>Подвал</footer></template>
+// App.vue
+<template>
+<HeaderBlock />
+<RouterView />
+<FooterBlock />
+</template>
+<script>
+import HeaderBlock from './components/HeaderBlock.vue'
+import FooterBlock from './components/FooterBlock.vue'
+export default { components: { HeaderBlock, FooterBlock } }
+</script>
+
+БИЛЕТ № 2
+1. Объясните место Vue в современной веб-разработке и его преимущества для начинающих.
+Vue — прогрессивный JS-фреймворк для построения UI. Преимущества: низкий порог входа, понятный синтаксис, хорошая документация на русском, гибкость (можно добавлять постепенно), быстрее React/Angular в освоении.
+2. Раскройте понятие реактивности данных в Vue и объясните, как она влияет на интерфейс.
+Реактивность — автоматическое обновление DOM при изменении данных. Vue отслеживает зависимости: изменилось значение в data() → Vue перерисовывает только нужные части DOM без ручного управления.
+3. Практика: Компонент с заголовком и кнопкой — по нажатию текст заголовка меняется.
+<template>
+<h1>{{ title }}</h1>
+<button @click="changeTitle">Изменить</button>
+</template>
+<script>
+export default {
+data() { return { title: 'Привет' } },
+methods: { changeTitle() { this.title = 'Изменено!' } }
+}
+</script>
+
+БИЛЕТ № 3
+1. Сравните Vue, React и Angular по подходу к разработке интерфейсов.
+Vue: прогрессивный фреймворк, HTML-шаблоны, Options/Composition API, легко начать. React: библиотека, JSX, только View, гибкость через экосистему.
+Angular: полноценный фреймворк (Google), TypeScript, строгая архитектура, сложнее порог входа.
+2. Объясните назначение однофайловых компонентов (SFC) в Vue.
+SFC (.vue-файл) объединяет template, script и style в одном файле.
+Плюсы: всё в одном месте, scoped стили не конфликтуют, IDE поддерживает подсветку и автодополнение.
+3. Практика: Создайте компонент UserCard.vue — имя и возраст пользователя.
+<template>
+<div class="card">
+<p>Имя: {{ name }}</p>
+<p>Возраст: {{ age }}</p>
+</div>
+</template>
+<script>
+export default {
+data() { return { name: 'Алибек', age: 20 } }
+}
+</script>
+<style scoped>
+.card { border: 1px solid #ccc; padding: 10px; }
+</style>
+
+БИЛЕТ № 4
+1. Расскажите об истории создания Vue и причинах его популярности.
+Создан Эваном Ю (2014), бывшим разработчиком Google. Взял лучшее из Angular (директивы) и React (Virtual DOM).
+Популярен благодаря простоте, хорошей документации, активному сообществу и гибкости использования.
+2. Объясните роль Virtual DOM в Vue-приложениях.
+Virtual DOM — виртуальная копия реального DOM в памяти. При изменении данных Vue сначала обновляет виртуальный DOM, затем сравнивает (diffing) с реальным и обновляет только изменившиеся узлы.
+Это быстрее, чем полная перерисовка.
+3. Практика: Vue-приложение, список строк через v-for.
+<template>
+<ul>
+<li v-for="(item, index) in items" :key="index">{{ item }}</li>
+</ul>
+</template>
+<script>
+export default {
+data() {
+return { items: ['Яблоко', 'Банан', 'Вишня'] }
+}
+}
+</script>
+
+БИЛЕТ № 5
+1. Раскройте сущность декларативного подхода к построению интерфейсов.
+Декларативный подход: описываем ЧТО должно быть на экране (не КАК это сделать).
+Пример: <p>{{ name }}</p> — Vue сам следит за обновлением. Противоположность — императивный (document.getElementById().textContent = ...).
+2. Объясните архитектурный паттерн MVVM и его применение во Vue.
+MVVM: Model (данные) — ViewModel (Vue-компонент, связывает данные и View) — View (шаблон/DOM).
+Vue реализует двустороннюю привязку: изменение модели → обновление View, и наоборот (через v-model).
+3. Практика: Компонент с полем ввода, отображающий введённое значение через v-model.
+<template>
+<input v-model="text" placeholder="Введите текст" />
+<p>Вы ввели: {{ text }}</p>
+</template>
+<script>
+export default {
+data() { return { text: '' } }
+}
+</script>
+
+БИЛЕТ № 6
+1. Объясните назначение директив v-bind, v-if, v-show и v-model.
+v-bind (:) — привязка атрибута к данным (:href, :class). v-if — рендеринг элемента по условию (удаляет из DOM).
+v-show — скрывает/показывает (display:none, остаётся в DOM). v-model — двусторонняя привязка данных к полям ввода.
+2. Охарактеризуйте роль событий и обработчиков во Vue.
+События (@click, @input, @submit) позволяют реагировать на действия пользователя. Обработчики — методы или inline-выражения. @click="handler" вызывает метод handler().
+$event — объект события.
+3. Практика: Кнопка, по нажатию скрывающая/показывающая блок текста.
+<template>
+<button @click="visible = !visible">Переключить</button>
+<p v-show="visible">Этот текст скрывается</p>
+</template>
+<script>
+export default {
+data() { return { visible: true } }
+}
+</script>
+
+БИЛЕТ № 7
+1. Раскройте понятие SPA и объясните место Vue в создании одностраничных приложений.
+SPA (Single Page Application) — приложение с одной HTML-страницей, навигация без перезагрузки.
+Vue идеально подходит: управляет DOM, маршрутизация через Vue Router, динамически подгружает компоненты.
+2. Охарактеризуйте экосистему Vue: Vue Router, Pinia/Vuex, CLI/Vite.
+Vue Router — официальная маршрутизация (SPA-навигация). Pinia (актуальный) / Vuex — централизованное хранилище состояния.
+Vue CLI / Vite — инструменты создания и сборки проекта (Vite быстрее).
+3. Опишите структуру простого Vue-проекта и назначение файлов App.vue, main.js и components.
+main.js — точка входа, создаёт приложение (createApp) и монтирует в #app. App.vue — корневой компонент, содержит общий layout и <RouterView>.
+components/ — папка с переиспользуемыми компонентами.
+
+БИЛЕТ № 8
+1. Объясните назначение props и правила передачи данных от родителя к дочернему компоненту.
+Props — входные параметры компонента, данные передаются сверху вниз (однонаправленный поток). Родитель: <Child :name="userName" />. Дочерний объявляет: props: ['name'].
+Нельзя изменять props изнутри дочернего.
+2. Расскажите о пользовательских событиях и механизме $emit.
+$emit — способ дочернего компонента отправить событие родителю. Дочерний: this.$emit('myEvent', данные). Родитель: <Child @myEvent="handler" />. Это обратная связь снизу вверх.
+3. Практика: Родительский компонент передаёт имя в дочерний через props.
+// Parent.vue
+<template><Child :name="'Алибек'" /></template>
+<script>
+import Child from './Child.vue'
+export default { components: { Child } }
+</script>
+// Child.vue
+<template><p>Привет, {{ name }}!</p></template>
+<script>
+export default { props: ['name'] }
+</script>
+
+БИЛЕТ № 9
+1. Охарактеризуйте реактивные данные в компоненте и назначение функции data().
+data() возвращает объект с реактивными свойствами компонента. Vue автоматически отслеживает их изменения и обновляет DOM.
+Данные должны быть объявлены в data() заранее — добавление новых свойств позже не реактивно (в Options API).
+2. Объясните различие между methods и computed во Vue.
+methods — обычные функции, вызываются вручную, пересчитываются каждый раз. computed — вычисляемые свойства, кешируются и пересчитываются только при изменении зависимостей.
+Computed эффективнее для производных данных.
+3. Практика: Компонент-калькулятор, принимает два числа, выводит сумму.
+<template>
+<input v-model.number="a" type="number" />
+<input v-model.number="b" type="number" />
+<p>Сумма: {{ sum }}</p>
+</template>
+<script>
+export default {
+data() { return { a: 0, b: 0 } },
+computed: { sum() { return this.a + this.b } }
+}
+</script>
+
+БИЛЕТ № 10
+1. Объясните назначение watch и ситуации его применения.
+watch — наблюдатель за изменениями данных. Используется когда нужна побочная логика: запрос к API при изменении поля, логирование, валидация.
+В отличие от computed, watch не возвращает значение — выполняет действие.
+2. Расскажите об организации взаимодействия между родительским и дочерним компонентами.
+Родитель → Дочерний: props. Дочерний → Родитель: $emit. Между несвязанными компонентами: Pinia (глобальное состояние) или provide/inject.
+3. Практика: Компонент, где изменение поля ввода отслеживается через watch.
+<template>
+<input v-model="search" placeholder="Поиск..." />
+<p>Вы ищете: {{ search }}</p>
+</template>
+<script>
+export default {
+data() { return { search: '' } },
+watch: {
+search(newVal) { console.log('Изменилось:', newVal) }
+}
+}
+</script>
+
+БИЛЕТ № 11
+1. Объясните назначение слотов (slot) и их роль в гибком наполнении компонентов.
+Slot — заглушка в компоненте для вставки внешнего контента. Позволяет сделать компонент гибким: родитель решает, что поместить внутрь.
+Бывают именованные (<slot name="header">) и дефолтные.
+2. Расскажите о локальных и глобальных компонентах.
+Локальный — зарегистрирован в конкретном компоненте через components: {}. Глобальный — зарегистрирован в main.js через app.component('Name', Component), доступен везде без импорта.
+Глобальные удобны для часто используемых UI-элементов.
+3. Практика: Универсальный компонент Card, внутрь которого через слот передаётся текст.
+// Card.vue
+<template>
+<div class="card"><slot /></div>
+</template>
+// Использование:
+<Card>Любой текст здесь</Card>
+<Card><p>Или <b>HTML</b></p></Card>
+
+БИЛЕТ № 12
+1. Раскройте понятие жизненного цикла компонента и его основные хуки.
+Жизненный цикл — этапы существования компонента. Основные хуки: created() — компонент создан, данные доступны, DOM нет.
+mounted() — DOM отрисован, можно обращаться к элементам. updated() — после обновления. beforeUnmount() / unmounted() — перед/после удаления.
+2. Объясните необходимость переиспользуемых UI-компонентов.
+Переиспользуемые компоненты устраняют дублирование кода, упрощают поддержку (исправил в одном месте — исправилось везде), обеспечивают единый стиль и ускоряют разработку.
+3. Практика: Компонент кнопки BaseButton, используемый в разных частях приложения.
+// BaseButton.vue
+<template>
+<button @click="$emit('click')" class="btn">
+<slot>Кнопка</slot>
+</button>
+</template>
+<style scoped>
+.btn { background: #42b883; color: white; padding: 8px 16px; border: none; border-radius: 4px; }
+</style>
+// Использование:
+<BaseButton @click="save">Сохранить</BaseButton>
+
+БИЛЕТ № 13
+1. Охарактеризуйте принципы структурирования проекта с использованием компонентов.
+Принципы: один компонент — одна задача (SRP). Компоненты делятся на страницы (pages/) и переиспользуемые (components/).
+Умные компоненты (содержат логику) и тупые (только UI, получают данные через props).
+2. Объясните преимущества компонентного подхода.
+Модульность — независимые части. Переиспользование — один компонент везде. Тестируемость — тестируем изолированно. Читаемость — маленькие файлы.
+Командная работа — разные разработчики работают над разными компонентами.
+3. Практика: Спроектируйте структуру компонентов для приложения «Список задач».
+App.vue
+├── components/
+│   ├── TaskInput.vue       ← поле добавления задачи
+│   ├── TaskList.vue        ← список задач
+│   └── TaskItem.vue        ← одна задача (чекбокс, текст, кнопка удалить)
+
+Ток данных: App хранит tasks[], передаёт в TaskList через props, TaskItem эмитит события delete и toggle наверх.
+
+БИЛЕТ № 14
+1. Объясните назначение роутинга в веб-приложениях.
+Роутинг — сопоставление URL с компонентами/страницами. В SPA роутинг происходит на клиенте без перезагрузки страницы.
+Пользователь видит разные «страницы», но реально загружен один HTML-файл.
+2. Расскажите о подключении и настройке Vue Router.
+npm install vue-router. Создать router/index.js с массивом routes [{path, component}]. В main.js: app.use(router).
+В App.vue разместить <RouterView /> для отображения текущей страницы.
+3. Практика: Маршруты для страниц Главная, О приложении, Контакты.
+// router/index.js
+import { createRouter, createWebHistory } from 'vue-router'
+import Home from '../pages/Home.vue'
+import About from '../pages/About.vue'
+import Contacts from '../pages/Contacts.vue'
+export default createRouter({
+history: createWebHistory(),
+routes: [
+{ path: '/', component: Home },
+{ path: '/about', component: About },
+{ path: '/contacts', component: Contacts }
+]
+})
+
+БИЛЕТ № 15
+1. Объясните назначение компонентов router-link и router-view.
+<RouterLink to="/about"> — ссылка для навигации без перезагрузки страницы (аналог <a>, но умный).
+<RouterView /> — место, куда Vue Router вставляет компонент текущего маршрута.
+2. Раскройте понятие конфигурации маршрутов.
+Конфигурация маршрутов — массив объектов в router/index.js. Каждый маршрут: { path: '/url', component: Component, name: 'routeName' }.
+Можно добавить meta, children (вложенные), beforeEnter (guard).
+3. Практика: Создайте меню навигации из нескольких ссылок.
+<template>
+<nav>
+<RouterLink to="/">Главная</RouterLink>
+<RouterLink to="/about">О нас</RouterLink>
+<RouterLink to="/contacts">Контакты</RouterLink>
+</nav>
+<RouterView />
+</template>
+
+БИЛЕТ № 16
+1. Объясните параметры маршрута params и их применение.
+params — динамические части URL. Маршрут: { path: '/product/:id' }. Доступ: this.$route.params.id.
+Используется для страниц товара, профиля и т.д., где нужен уникальный идентификатор.
+2. Расскажите о query-параметрах.
+Query-параметры — часть URL после ? (/search?q=vue&page=2). Доступ: this.$route.query.q. Используются для фильтров, пагинации, поиска.
+Не меняют маршрут, легко передать без изменения router.
+3. Практика: Настройте маршрут product/:id и выведите id товара.
+// router
+{ path: '/product/:id', component: ProductPage }
+// ProductPage.vue
+<template>
+<h1>Товар №{{ $route.params.id }}</h1>
+</template>
+// Навигация: <RouterLink :to="'/product/' + item.id">Открыть</RouterLink>
+
+БИЛЕТ № 17
+1. Охарактеризуйте вложенные маршруты.
+Вложенные маршруты — children в конфигурации роутера. Позволяют создавать layout с общим обрамлением и заменяемым контентом.
+Родительский компонент должен содержать <RouterView /> для дочерних страниц.
+2. Объясните динамические маршруты во Vue Router.
+Динамический маршрут — путь с переменным сегментом: /users/:id. При переходе на /users/42 параметр id = '42'.
+Позволяет одному компоненту обслуживать множество URL с разными данными.
+3. Практика: Создайте страницу профиля с двумя вкладками.
+// router
+{ path: '/profile', component: ProfilePage, children: [
+{ path: 'info', component: ProfileInfo },
+{ path: 'settings', component: ProfileSettings }
+]}
+// ProfilePage.vue
+<template>
+<RouterLink to="/profile/info">Инфо</RouterLink>
+<RouterLink to="/profile/settings">Настройки</RouterLink>
+<RouterView />
+</template>
+
+БИЛЕТ № 18
+1. Объясните программную навигацию и использование router.push().
+Программная навигация — переход по маршруту из JS-кода, а не кликом по ссылке. this.$router.push('/about') или push({ name: 'about' }).
+Используется после действия (отправка формы, авторизация).
+2. Расскажите о переходы между страницами в SPA.
+В SPA переходы мгновенные (без перезагрузки). Vue Router обновляет URL (History API) и меняет компонент в <RouterView>.
+Можно добавить анимацию через <Transition> вокруг <RouterView>.
+3. Практика: Реализуйте кнопку перехода на страницу about.
+<template>
+<button @click="goToAbout">О нас</button>
+</template>
+<script>
+export default {
+methods: {
+goToAbout() { this.$router.push('/about') }
+}
+}
+</script>
+
+БИЛЕТ № 19
+1. Объясните назначение защиты маршрутов (route guards).
+Route guards — хуки, выполняемые до перехода на маршрут. Используются для проверки авторизации.
+beforeEach(to, from, next): если пользователь не авторизован → redirect на /login, иначе next() (разрешить переход).
+2. Расскажите о редиректах и псевдонимах маршрутов.
+redirect: { path: '/old', redirect: '/new' } — перенаправляет с одного URL на другой.
+alias: { path: '/home', alias: '/' } — страница доступна по двум адресам. Удобно для SEO и поддержки старых URL.
+3. Практика: Настройте маршрут admin с проверкой авторизации.
+// router/index.js
+router.beforeEach((to, from, next) => {
+if (to.path === '/admin') {
+const isAuth = localStorage.getItem('auth')
+isAuth ? next() : next('/login')
+} else {
+next()
+}
+})
+
+БИЛЕТ № 20
+1. Объясните обработку 404-страниц.
+Страница 404 — обработка несуществующих маршрутов. В Vue Router добавляется последним маршрутом: { path: '/:pathMatch(.*)*', component: NotFound }.
+Символ * ловит любой незарегистрированный URL.
+2. Сравните роутинг SPA и MPA.
+MPA (Multi Page): каждый переход = полная перезагрузка с сервера, SEO проще, медленнее навигация.
+SPA: один HTML, переходы мгновенные (JS), лучше UX, но требует дополнительной настройки SEO (SSR/SSG).
+3. Практика: Создайте страницу «Страница не найдена».
+// router
+{ path: '/:pathMatch(.*)*', name: 'NotFound', component: NotFoundPage }
+// NotFoundPage.vue
+<template>
+<div>
+<h1>404 — Страница не найдена</h1>
+<RouterLink to="/">На главную</RouterLink>
+</div>
+</template>
+
+БИЛЕТ № 21
+1. Объясните назначение localStorage.
+localStorage — хранилище браузера (ключ-значение), данные сохраняются после закрытия вкладки/браузера, без срока истечения. Объём ~5-10 МБ.
+Используется для пользовательских настроек, кеширования данных.
+2. Сравните localStorage, sessionStorage и cookies.
+localStorage: постоянное, 5-10 МБ, только JS. sessionStorage: до закрытия вкладки, 5-10 МБ, только JS.
+Cookies: отправляются с каждым HTTP-запросом на сервер, ~4 КБ, можно задать срок истечения, доступны серверу.
+3. Практика: Сохранение имени пользователя в localStorage.
+<template>
+<input v-model="name" placeholder="Ваше имя" />
+<button @click="save">Сохранить</button>
+<p>Сохранено: {{ saved }}</p>
+</template>
+<script>
+export default {
+data() { return { name: '', saved: localStorage.getItem('username') || '' } },
+methods: {
+save() { localStorage.setItem('username', this.name); this.saved = this.name }
+}
+}
+</script>
+
+БИЛЕТ № 22
+1. Расскажите о методах setItem, getItem, removeItem и clear.
+setItem('key', 'value') — сохранить. getItem('key') — получить (null если нет). removeItem('key') — удалить одну запись.
+clear() — удалить все данные домена. Все значения хранятся как строки.
+2. Объясните хранение объектов через JSON.
+localStorage хранит только строки. Объект сохраняют через JSON.stringify(obj), читают через JSON.parse(str). Пример: localStorage.setItem('user', JSON.stringify({name:'Ali', age:20})).
+3. Практика: Сохраните список задач в localStorage.
+// Сохранение:
+const tasks = ['Задача 1', 'Задача 2']
+localStorage.setItem('tasks', JSON.stringify(tasks))
+// Загрузка:
+data() {
+return {
+tasks: JSON.parse(localStorage.getItem('tasks')) || []
+}
+}
+// При изменении:
+watch: { tasks(val) { localStorage.setItem('tasks', JSON.stringify(val)) } }
+
+БИЛЕТ № 23
+1. Объясните восстановление данных из localStorage при запуске приложения.
+В хуке created() или в data() считываем данные из localStorage и инициализируем ими переменные. Это обеспечивает сохранение состояния между сессиями.
+Важно обработать случай, когда данных ещё нет (|| []).
+2. Расскажите о хранении пользовательских настроек.
+Настройки (тема, язык, размер шрифта) хранят в localStorage как объект: localStorage.setItem('settings', JSON.stringify({theme:'dark', lang:'ru'})). При загрузке читаем и применяем к интерфейсу.
+3. Практика: Переключение темы интерфейса с сохранением.
+<template>
+<div :class="theme">
+<button @click="toggleTheme">Переключить тему</button>
+</div>
+</template>
+<script>
+export default {
+data() { return { theme: localStorage.getItem('theme') || 'light' } },
+methods: {
+toggleTheme() {
+this.theme = this.theme === 'light' ? 'dark' : 'light'
+localStorage.setItem('theme', this.theme)
+}
+}
+}
+</script>
+
+БИЛЕТ № 24
+1. Объясните использование localStorage при работе с формами.
+localStorage с формами: сохраняем черновик формы, чтобы не потерять введённые данные. Используем watch для отслеживания изменений и сохранения.
+При mounted() загружаем сохранённый черновик.
+2. Расскажите о применении localStorage в приложении To-Do List.
+To-Do + localStorage: хранить массив задач [{id, text, done}]. При добавлении/удалении/изменении — перезаписывать в localStorage через JSON.stringify.
+При запуске — загружать через JSON.parse. Данные не теряются при перезагрузке.
+3. Практика: Форма добавления заметки с сохранением данных.
+<template>
+<input v-model="note" placeholder="Заметка" />
+<button @click="saveNote">Сохранить</button>
+<p v-if="saved">Сохранено: {{ saved }}</p>
+</template>
+<script>
+export default {
+data() { return { note: '', saved: localStorage.getItem('note') || '' } },
+methods: {
+saveNote() { localStorage.setItem('note', this.note); this.saved = this.note }
+}
+}
+</script>
+
+БИЛЕТ № 25
+1. Расскажите о реализации корзины покупок через localStorage.
+Корзина: хранить массив товаров [{id, name, qty, price}]. При добавлении — проверить, есть ли товар, увеличить qty или добавить.
+При изменении — сохранить в localStorage. При загрузке — восстановить из localStorage.
+2. Объясните вопросы безопасности localStorage.
+Уязвимости: XSS-атаки могут считать данные из localStorage через JS. Нельзя хранить: пароли, токены авторизации (лучше httpOnly cookies), конфиденциальные данные.
+localStorage привязан к домену, другие сайты не читают.
+3. Практика: Кнопка добавления товара в корзину.
+<template>
+<button @click="addToCart">В корзину</button>
+<p>В корзине: {{ cart.length }}</p>
+</template>
+<script>
+export default {
+data() { return { cart: JSON.parse(localStorage.getItem('cart')) || [] } },
+methods: {
+addToCart() {
+this.cart.push({ id: 1, name: 'Товар' })
+localStorage.setItem('cart', JSON.stringify(this.cart))
+}
+}
+}
+</script>
+
+БИЛЕТ № 26
+1. Объясните событие storage и его назначение.
+Событие storage срабатывает в других вкладках/окнах того же домена при изменении localStorage. window.addEventListener('storage', e => { console.log(e.key, e.newValue) }).
+Используется для синхронизации данных между вкладками.
+2. Сравните localStorage и Pinia/Vuex.
+localStorage: персистентное хранилище браузера, данные сохраняются между сессиями, простой API, нет реактивности Vue.
+Pinia/Vuex: реактивное глобальное состояние приложения, в памяти, удобная интеграция с Vue, но данные сбрасываются при перезагрузке (можно комбинировать).
+3. Практика: Счётчик с сохранением значения в localStorage.
+<template>
+<button @click="count--">-</button>
+<span>{{ count }}</span>
+<button @click="count++">+</button>
+</template>
+<script>
+export default {
+data() { return { count: Number(localStorage.getItem('count')) || 0 } },
+watch: { count(val) { localStorage.setItem('count', val) } }
+}
+</script>
+
+БИЛЕТ № 27
+1. Объясните роль сторонних библиотек в веб-разработке.
+Сторонние библиотеки — готовые решения для типовых задач (HTTP-запросы, UI-компоненты, графики, валидация). Экономят время, проверены сообществом.
+Не нужно писать с нуля: используем npm-пакеты.
+2. Расскажите о способах установки библиотек через npm.
+npm install имя-пакета — установить и добавить в dependencies. npm install имя-пакета --save-dev — только для разработки (devDependencies).
+После установки импортировать в нужный файл: import axios from 'axios'.
+3. Опишите процесс подключения сторонней библиотеки в Vue-проект.
+1. npm install название-библиотеки
+2. Глобально (main.js): import Lib from 'lib'; app.use(Lib)
+Или локально в компоненте: import { method } from 'lib'
+3. Использовать в компоненте
+Пример: npm install axios → import axios from 'axios' → axios.get('/api')
+
+БИЛЕТ № 28
+1. Охарактеризуйте UI-библиотеки Vue (Vuetify, Element Plus).
+Vuetify — Material Design для Vue, богатый набор компонентов (кнопки, таблицы, модалки).
+Element Plus — китайская библиотека, бизнес-компоненты, отличные формы и таблицы. Обе: npm install + app.use(), затем готовые компоненты без CSS.
+2. Объясните использование библиотек для валидации форм.
+Популярные: VeeValidate, vuelidate. Позволяют задавать правила (required, email, min/max), отображать ошибки, валидировать при вводе или сабмите.
+Избавляют от написания ручной валидации.
+3. Практика: Форма регистрации с проверкой заполнения полей.
+<template>
+<input v-model="name" placeholder="Имя" />
+<span v-if="errors.name">{{ errors.name }}</span>
+<input v-model="email" placeholder="Email" />
+<span v-if="errors.email">{{ errors.email }}</span>
+<button @click="submit">Зарегистрироваться</button>
+</template>
+<script>
+export default {
+data() { return { name: '', email: '', errors: {} } },
+methods: {
+submit() {
+this.errors = {}
+if (!this.name) this.errors.name = 'Введите имя'
+if (!this.email.includes('@')) this.errors.email = 'Неверный email'
+}
+}
+}
+</script>
+
+БИЛЕТ № 29
+1. Расскажите о библиотеках для HTTP-запросов и работы с данными.
+Axios — популярная библиотека для HTTP-запросов (GET, POST, PUT, DELETE), поддержка перехватчиков, удобная работа с JSON. Альтернатива — встроенный fetch.
+Для работы с датами: date-fns, dayjs.
+2. Объясните назначение библиотек для графиков и карт.
+Chart.js / vue-chartjs — графики (линейные, столбчатые, круговые). ApexCharts — интерактивные графики. Leaflet — интерактивные карты (OpenStreetMap).
+Подключаются через npm + компонент-обёртка для Vue.
+3. Практика: Подключение Axios и выполнение GET-запроса.
+// Установка: npm install axios
+// В компоненте:
+import axios from 'axios'
+export default {
+data() { return { users: [] } },
+async mounted() {
+const res = await axios.get('https://jsonplaceholder.typicode.com/users')
+this.users = res.data
+}
+}
+// В шаблоне:
+<li v-for="u in users" :key="u.id">{{ u.name }}</li>
+
+БИЛЕТ № 30
+1. Охарактеризуйте лучшие практики работы со сторонними библиотеками.
+Практики: проверять количество звёзд/активность на GitHub. Смотреть дату последнего обновления. Не устанавливать избыточно. Предпочитать легковесные альтернативы. Изучать документацию. Обновлять версии.
+Проверять совместимость с Vue 3.
+2. Объясните особенности интеграции библиотек в SPA-приложения.
+В SPA библиотеки инициализируются один раз в main.js (app.use). Нет обращений к document в SSR-окружении без проверки.
+Lazy loading через динамические импорты для тяжёлых библиотек. Внимание к глобальным событиям: снимать слушатели в unmounted().
+3. Практика: Опишите структуру Vue-приложения с роутингом, localStorage и сторонней библиотекой.
+src/
+├── main.js           ← createApp, app.use(router), app.use(axios)
+├── App.vue           ← RouterView, общий layout
+├── router/
+│   └── index.js      ← маршруты
+├── pages/
+│   ├── Home.vue      ← главная страница
+│   └── Cart.vue      ← корзина (localStorage)
+└── components/
+    ├── ProductCard.vue  ← компонент товара
+    └── NavBar.vue       ← навигация (RouterLink)
+
+Cart.vue: хранит items в localStorage, axios загружает товары с API.
+</textarea>
+
+<script>
+  const text = document.getElementById('db').value;
+  const tickets = [];
+  const parts = text.split(/БИЛЕТ №\s*(\d+)/);
+  for(let i = 1; i < parts.length; i += 2) {
+     let id = parts[i].trim();
+     let content = parts[i+1].trim();
+     tickets.push({ id: id, text: content, search: content.toLowerCase() });
+  }
+
+  const grid = document.getElementById('grid');
+  const contentDiv = document.getElementById('content');
+  const searchInput = document.getElementById('search');
+
+  function renderContent(t) {
+     let safe = t.text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+     safe = safe.replace(/^(\d+\.\s.*)$/gm, '<span class="q">$1</span>');
+     contentDiv.innerHTML = safe;
+  }
+
+  tickets.forEach(t => {
+     const btn = document.createElement('button');
+     btn.className = 'btn';
+     btn.textContent = t.id;
+     btn.onclick = () => {
+        renderContent(t);
+        document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+     };
+     t.btn = btn;
+     grid.appendChild(btn);
+  });
+
+  searchInput.addEventListener('input', (e) => {
+     const val = e.target.value.toLowerCase();
+     tickets.forEach(t => {
+        if(t.search.includes(val) || t.id.includes(val)) {
+           t.btn.classList.remove('hidden');
+        } else {
+           t.btn.classList.add('hidden');
+        }
+     });
+  });
+</script>
+</body>
+</html>
